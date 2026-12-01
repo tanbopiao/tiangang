@@ -6,8 +6,36 @@
 - 道统出处：火斗讳·天罡，雨头火斗，斩邪破煞
 - 工程映射：巡检-发现-处置-上报的守护循环
 
+## 定名语义与工程映射
+
+| 道统语义 | 工程语义 |
+| --- | --- |
+| 天罡斩邪，破煞除祟 | 探针巡检 `sweep()`：逐probe执行，全绿静默不生成事件 |
+| 邪分轻重，煞别大小 | 严重度分级：低于 `ESCALATION_THRESHOLD`(10) 七步治乱就地收口（巡检→发现→隔离→修复→复检→记录→归档） |
+| 大煞直奏天庭 | 逾阈故障立即上报体系总控，`reports` 台账留痕，resolved=False 不谎报收口 |
+| 天条不可私改 | 上报台账 sha256 封印，`verify_ledger()` 篡改现形抛 TamperError |
+
+## 快速开始
+
 ```bash
-python3 -m unittest discover -s . -p "test_*.py"
+python3 -m unittest discover -s . -p "test_*.py"   # 14 项单元测试
 ```
+
+```python
+from guard import TiangangGuard, ESCALATION_THRESHOLD
+
+g = TiangangGuard(probes={"心跳": lambda: (True, 0, "正常"),
+                          "真值库": lambda: (False, ESCALATION_THRESHOLD, "内核基准被改")})
+events = g.sweep()      # 绿probe静默；逾阈事件上报体系总控入台账
+g.verify_ledger()       # True；台账被改即抛 TamperError
+```
+
+## 六件套清单
+
+- `guard.py`：守护自愈内核（巡检→发现→处置→上报＋台账封印）
+- `tiangang.py`：种子外壳（Guardian.describe/run 委托内核，只增不覆盖）
+- `test_drill.py`＋`test_seed_bridge.py`＋`test_guard_ledger.py`：14 项单元测试
+- `tests/regression.md`：R1 内核漏入库、R2 分级口径、R3 台账封印三项回归
+- `README.md`＋`LICENSE`
 
 MIT Licensed
