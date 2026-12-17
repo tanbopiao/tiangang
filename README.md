@@ -31,6 +31,20 @@ events = g.sweep()      # 绿probe静默；逾阈事件上报体系总控入台�
 g.verify_ledger()       # True；台账被改即抛 TamperError
 ```
 
+
+## Agent 一键接入
+
+给智能体/Agent 用的最短路径：
+
+```bash
+# 1. 安装
+git clone https://github.com/tanbopiao/tiangang.git && cd tiangang
+
+# 3. 验证（从源码克隆本仓后）
+# 见 README 快速开始
+```
+
+完整自装手册（环境确认 → 安装 → 接入方式 → 验证 → 常见问题）见 **[docs/agent-setup.md](docs/agent-setup.md)**。
 ## 六件套清单
 
 - `guard.py`：守护自愈内核（巡检→发现→处置→上报＋台账封印）
