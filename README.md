@@ -40,7 +40,7 @@ g.verify_ledger()       # True；台账被改即抛 TamperError
 # 1. 安装
 git clone https://github.com/tanbopiao/tiangang.git && cd tiangang
 
-# 3. 验证（从源码克隆本仓后）
+# 2. 验证（从源码克隆本仓后）
 # 见 README 快速开始
 ```
 
